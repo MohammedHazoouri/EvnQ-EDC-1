@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06140f">
+<meta name="robots" content="noindex, nofollow">
+<title>Our Christmas Story</title>
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="locked">
+<noscript><p style="padding:2rem;text-align:center">Please turn on JavaScript to open your Christmas gift.</p></noscript>
+
+<div id="loader" aria-hidden="true"><span>✦</span><p>wrapping your gift…</p></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- 1. WELCOME -->
+<section id="gate" aria-labelledby="gate-title">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="moon" aria-hidden="true"></div>
+  <div class="bauble" aria-hidden="true"><i></i></div>
+  <div class="garland" aria-hidden="true"></div>
+  <div class="gate-inner">
+    <div class="scene" aria-hidden="true">
+      <div id="tree"></div>
+      <div class="gift gift-small" id="gate-gift"><div class="glow"></div><div class="lid"><div class="bow"></div></div><div class="box"></div></div>
+    </div>
+    <h1 id="gate-title">To <span data-bind="nickname"></span>,<em>Merry Christmas.</em></h1>
+    <p class="gate-sub" data-bind="welcome.subtitle"></p>
+    <button class="btn btn-gold" id="open-gift" type="button">Open Your Christmas Gift</button>
+  </div>
+  <div class="burst" aria-hidden="true"></div>
+</section>
+
+<div id="progress" aria-hidden="true"><i></i></div>
+<header id="nav">
+  <a class="brand" href="#year">♥ <span data-bind="year"></span></a>
+  <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i><i></i></button>
+  <nav id="menu" aria-label="Chapters">
+    <a href="#year">Our Year</a><a href="#songs">Our Songs</a><a href="#memories">Our Memories</a>
+    <a href="#photos">Our Photos</a><a href="#letter">My Letter</a><a href="#future">Our Future</a>
+  </nav>
+</header>
+<div id="explored" aria-hidden="true"></div>
+
+<main id="story">
+  <!-- 2. OUR YEAR -->
+  <section id="year" class="sec night">
+    <div class="wrap center reveal">
+      <p class="kicker">Chapter one · <span data-bind="year"></span></p>
+      <h2>365 Days of Us</h2>
+      <p class="lead" data-bind="yearIntro"></p>
+      <p class="hand names"><span data-bind="herName"></span> <b class="beat">♥</b> <span data-bind="hisName"></span></p>
+      <div class="counters" id="counters"></div>
+      <p class="since">Since <span data-bind="anniversaryPretty"></span></p>
+    </div>
+  </section>
+
+  <!-- 3. TIMELINE -->
+  <section id="memories" class="sec forest">
+    <div class="wrap">
+      <header class="head reveal"><p class="kicker">Twelve months</p><h2>Our Love Timeline</h2><p>One small piece of us from every month.</p></header>
+      <ol id="timeline"></ol>
+    </div>
+  </section>
+
+  <!-- 4. MUSIC -->
+  <section id="songs" class="sec wine">
+    <div class="wrap">
+      <header class="head reveal"><p class="kicker">Our soundtrack</p><h2>If Our Love Had a Sound</h2><p class="hand big">Some songs are just songs. And some songs will always be you.</p></header>
+      <div class="music">
+        <div class="player reveal">
+          <div class="disc" id="disc"><span>♪</span></div>
+          <p class="kicker" id="p-label"></p><h3 id="p-title"></h3><p id="p-artist"></p>
+          <div class="eq" id="eq" aria-hidden="true"></div>
+          <button class="btn btn-gold" id="play" type="button" aria-pressed="false">▶ Play</button>
+          <label class="file">Choose a song from this device<input type="file" id="audio-file" accept="audio/*"></label>
+          <p class="hint" id="p-status" role="status">Nothing plays until you press Play.</p>
+          <audio id="audio" preload="none" loop></audio>
+        </div>
+        <ul id="song-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SPECIAL MOMENT -->
+  <section id="moment" class="sec cinema">
+    <div class="wrap">
+      <header class="head reveal"><p class="kicker">Our most special moment</p><h2>The Moment I Wish I Could Live Again</h2></header>
+      <figure class="feature reveal"><div id="moment-photo"></div><figcaption><h3 data-bind="moment.title"></h3><p data-bind="moment.date"></p></figcaption></figure>
+      <p class="story-text reveal" data-bind="moment.memory"></p>
+      <div class="facts" id="facts"></div>
+      <div class="center">
+        <button class="btn" id="secret-btn" type="button" aria-expanded="false" aria-controls="secret">Read What I Never Told You</button>
+        <div id="secret" class="collapse"><div><blockquote class="hand" data-bind="moment.secret"></blockquote></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. LITTLE THINGS -->
+  <section id="little" class="sec cream">
+    <div class="wrap">
+      <header class="head reveal"><p class="kicker">Tap a card</p><h2>It’s the Little Things</h2><p>The details I love, that you might think nobody sees.</p></header>
+      <div class="flips" id="flips"></div>
+    </div>
+  </section>
+
+  <!-- 7. PRIVATE WORLD -->
+  <section id="world" class="sec night">
+    <div class="wrap">
+      <header class="head reveal"><p class="kicker">Members: two</p><h2>A Little World That Only We Understand</h2><p>Open a note from our scrapbook.</p></header>
+      <div class="scrap" id="scrap"></div>
+    </div>
+  </section>
+
+  <!-- 8. PHOTOS -->
+  <section id="photos" class="sec board">
+    <div class="wrap">
+      <header class="head reveal"><p class="kicker">Kept forever</p><h2>Our Photo Memories</h2><p>Tap a picture to hold it a little closer.</p></header>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <!-- 9. HARD DAYS -->
+  <section id="hard" class="sec dusk">
+    <div class="wrap narrow">
+      <header class="head reveal"><p class="kicker">Honestly</p><h2>Even on the Hard Days, It Was Still You</h2><p>Not every day was easy. These ones taught us something.</p></header>
+      <div id="hard-list"></div>
+      <p class="pledge reveal" data-bind="hardClosing"></p>
+    </div>
+  </section>
+
+  <!-- 10. LETTER -->
+  <section id="letter" class="sec wine">
+    <div class="wrap narrow center">
+      <header class="head reveal"><p class="kicker">Sealed for you</p><h2>To My Love, This Christmas</h2></header>
+      <button id="envelope" type="button" aria-expanded="false" aria-controls="paper">
+        <span class="env-back"></span><span class="env-sheet"></span><span class="env-front"></span><span class="env-flap"></span><span class="seal">♥</span>
+        <span class="env-label">Tap to open</span>
+      </button>
+      <div id="paper-wrap" class="collapse"><div>
+        <article id="paper" tabindex="-1"></article>
+        <button class="btn" id="fold" type="button">Fold the letter away</button>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- 11. FUTURE -->
+  <section id="future" class="sec forest">
+    <div class="wrap">
+      <header class="head reveal"><p class="kicker">What comes next</p><h2>One More Year of Us</h2></header>
+      <div class="plans" id="plans"></div>
+      <div class="bucket reveal">
+        <h3>Our little bucket list</h3>
+        <p class="hint" id="bucket-count" role="status"></p>
+        <ul id="bucket"></ul>
+        <form id="bucket-form"><input id="bucket-input" maxlength="90" placeholder="Add a new adventure…" aria-label="Add a new adventure"><button class="btn btn-gold" type="submit">Add</button></form>
+      </div>
+      <p class="pledge reveal" data-bind="future.closing"></p>
+    </div>
+  </section>
+
+  <!-- 12. SURPRISE -->
+  <section id="surprise" class="sec night final">
+    <canvas id="sparks" aria-hidden="true"></canvas>
+    <div class="wrap narrow center">
+      <header class="head reveal"><p class="kicker">The last page</p><h2>One Last Thing Before You Go…</h2></header>
+      <button id="final-gift" type="button" aria-expanded="false" aria-label="Open the final Christmas gift">
+        <span class="gift"><span class="glow"></span><span class="lid"><span class="bow"></span></span><span class="box"></span></span>
+      </button>
+      <p class="hint" id="gift-hint">Tap the gift</p>
+      <div id="final-msg" class="collapse" aria-live="polite"><div>
+        <h3 data-bind="finale.heading"></h3>
+        <p class="final-text" data-bind="finale.message"></p>
+        <p class="hand sign"><span data-bind="finale.signoff"></span><br><span data-bind="finale.name"></span></p>
+        <button class="btn" id="again" type="button">Wrap it again</button>
+      </div></div>
+    </div>
+  </section>
+</main>
+<footer><p>Made with love, only for <span data-bind="hisName"></span> · Christmas <span data-bind="year"></span></p><a href="#year">Read our story again ↑</a></footer>
+
+<div id="modal" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="note"><button class="close" type="button" aria-label="Close">×</button><span id="m-icon"></span><h3 id="m-title"></h3><p class="hand" id="m-teaser"></p><p id="m-text"></p></div>
+</div>
+<div id="lightbox" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="l-cat">
+  <div class="lb"><button class="close" type="button" aria-label="Close">×</button>
+    <div id="l-img"></div><p class="kicker" id="l-cat"></p><p class="hand big" id="l-cap"></p><p id="l-mem"></p>
+    <div class="lb-nav"><button class="btn" id="prev" type="button">‹ Previous</button><span id="l-count"></span><button class="btn" id="next" type="button">Next ›</button></div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/watermark.js"></script>
+</body>
+</html>
